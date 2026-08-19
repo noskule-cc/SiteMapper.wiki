@@ -1,4 +1,5 @@
 **[Home](Home)**
+**[Manual](manual)** — every task, one row each
 
 **Content**
 

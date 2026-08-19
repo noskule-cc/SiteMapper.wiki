@@ -11,6 +11,7 @@ map a site together once; after that, navigation and testing are mechanical.
 
 | You want to know... | Look in... |
 |---|---|
+| How do I do X? | **[The Manual](manual)** — every task, one row each |
 | How SiteMapper functions (this wiki) | [Architecture](architecture-overview) · [Site maps](concepts-site-map) · [Workflows](concepts-workflow) |
 | How to operate it (skills, schemas, principles) | the repo's [`docs/`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/INDEX.md) |
 | What exists in a repo right now | `docs/inventory.md` / `docs/overview.html` (generated) |

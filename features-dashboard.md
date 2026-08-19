@@ -52,22 +52,30 @@ Every render says so itself, as a badge in the header:
 | **live — localhost only, not published** | served by `scripts/serve.py`; run buttons are real |
 | **shareable copy — published snapshot, built \<date\>** | the standing Artifact — the only variant reachable by URL |
 
-## Standing Artifact & the deploy flow
+## Standing Artifact & deploy
 
 The **framework** page is additionally published as a standing Claude
 Artifact — a shareable rendered snapshot for people without a clone:
 <https://claude.ai/code/artifact/88589587-c88d-4092-b4d7-3e1ac07e47a7>.
 
-Deploying is two halves, by design: the live page's **deploy button** builds
-the shareable copy (`POST /api/deploy`), and the **`/deploy-dashboard`**
-skill publishes it from an interactive agent session — artifact publishing
-is off in headless contexts, so a button alone cannot publish, and the page
-says so instead of pretending.
+**Deploy is automatic.** The `deploy-dashboard` cloud routine republishes
+the standing artifact on every push to `noskule-cc/SiteMapper` (GitHub
+webhook) and daily at 03:00 UTC as a safety net. It rebuilds the page in the
+cloud and runs the guardrail check itself — title must be the framework
+page, links absolute — before publishing. So: **push → the shared page
+updates itself.**
+
+The live page's top-right actions reflect this: **share link** copies the
+standing URL and renders gray/dashed exactly when your local state is not
+shared yet (uncommitted changes, or HEAD not pushed); **deploy** builds the
+shareable copy for the rare out-of-band case, publishing via the
+`/deploy-dashboard` skill (artifact publishing needs an agent session).
 
 The guardrail is structural, not behavioral: the deploy endpoint **refuses a
-map repository**, and the button only renders on the framework tree.
-Deployment dashboards are never published — served locally, they are already
-where they belong.
+map repository**, the buttons only render on the framework tree, and the
+routine independently verifies the page title before publishing. Deployment
+dashboards are never published — served locally, they are already where they
+belong.
 
 ## Bindings
 
