@@ -48,7 +48,7 @@ flowchart LR
 
 ## Current state
 
-Discovery and LLM-driven execution are implemented (skills `/map-site`,
-`/run`, `/test`, `/verify-map`). The headless deterministic runner — execution
-with no LLM in the loop at all — is planned:
-[issue #18](https://github.com/noskule-cc/SiteMapper/issues/18).
+All three roles are implemented: discovery and LLM-driven execution as skills
+(`/map-site`, `/run`, `/test`, `/verify-map`), headless execution via
+`scripts/run.py` (see [the runner](architecture-runner)), and repair as the
+`/repair` skill consuming the runner's structured failure report.

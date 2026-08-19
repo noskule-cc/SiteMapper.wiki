@@ -12,3 +12,4 @@
 **Architecture**
 
 - [Overview](architecture-overview)
+- [Headless runner](architecture-runner)
