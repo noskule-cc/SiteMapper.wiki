@@ -1,9 +1,14 @@
 **[Home](Home)**
 
-**Architecture**
-- [Overview](architecture-overview)
+**Content**
 
-**Concepts**
-- [Site maps](concepts-site-map)
-- [Workflows](concepts-workflow)
-- [Framework vs. deployment](concepts-framework-vs-deployment)
+- Concepts
+  - [Site maps](concepts-site-map)
+  - [Workflows](concepts-workflow)
+  - [Framework vs. deployment](concepts-framework-vs-deployment)
+- Features
+  - *(pages land as features ship)*
+
+**Architecture**
+
+- [Overview](architecture-overview)
