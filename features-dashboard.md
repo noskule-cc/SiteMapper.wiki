@@ -42,14 +42,32 @@ the card.
   same question the terminal would ask and consent applies to that single
   run, and `deny` cannot be overridden from the page at all.
 
-## Standing Artifact
+## Which copy am I looking at?
 
-The framework repo's own page is additionally published as a **standing
-Claude Artifact** — a shareable rendered snapshot for people without a clone:
+Every render says so itself, as a badge in the header:
+
+| Badge | Meaning |
+|---|---|
+| **local copy — this machine only** | the committed `docs/overview.html`, opened as a file |
+| **live — localhost only, not published** | served by `scripts/serve.py`; run buttons are real |
+| **shareable copy — published snapshot, built \<date\>** | the standing Artifact — the only variant reachable by URL |
+
+## Standing Artifact & the deploy flow
+
+The **framework** page is additionally published as a standing Claude
+Artifact — a shareable rendered snapshot for people without a clone:
 <https://claude.ai/code/artifact/88589587-c88d-4092-b4d7-3e1ac07e47a7>.
-Republishing (same URL, so the link never rots) is a registered job — see
-`docs/JOBS.md`. Deployment dashboards are **never** published this way; they
-stay local to their private repository.
+
+Deploying is two halves, by design: the live page's **deploy button** builds
+the shareable copy (`POST /api/deploy`), and the **`/deploy-dashboard`**
+skill publishes it from an interactive agent session — artifact publishing
+is off in headless contexts, so a button alone cannot publish, and the page
+says so instead of pretending.
+
+The guardrail is structural, not behavioral: the deploy endpoint **refuses a
+map repository**, and the button only renders on the framework tree.
+Deployment dashboards are never published — served locally, they are already
+where they belong.
 
 ## Bindings
 
