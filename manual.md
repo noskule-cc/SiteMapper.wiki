@@ -18,11 +18,11 @@ in `docs/skills/` and follow it directly.)
 
 | I want to… | Do this | Detail |
 |---|---|---|
-| See what workflows exist | `/list-workflows [site]`, or the [Dashboard](features-dashboard) | `docs/inventory.md` (generated) |
+| See what workflows exist | `/list-workflows [site]`, or the [Dashboard](features-dashboard) | [`docs/inventory.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/inventory.md) (generated) |
 | Run any workflow in an agent session | `/run <workflow>` | [Workflows](concepts-workflow) |
 | Run a deterministic test, get a result record | `/test <workflow>` | [Workflows](concepts-workflow) |
 | Run headless — no LLM at all | `python scripts/run.py <workflow> --param k=v [--record] [--root <maps>]` | [Headless runner](architecture-runner) |
-| Run as a specific login / tenant | add `--persona <name>` / `--context <name>` | `schema/persona.yaml`, `schema/context.yaml` |
+| Run as a specific login / tenant | add `--persona <name>` / `--context <name>` | [`schema/persona.yaml`](https://github.com/noskule-cc/SiteMapper/blob/main/schema/persona.yaml), [`schema/context.yaml`](https://github.com/noskule-cc/SiteMapper/blob/main/schema/context.yaml) |
 | Pre-authorize an ask-class run | `--yes-write` / `--yes-destructive` / `--yes-auth` | [Runner § permissions](architecture-runner) |
 
 ## Seeing the estate
@@ -40,18 +40,18 @@ in `docs/skills/` and follow it directly.)
 
 | I want to… | Do this | Detail |
 |---|---|---|
-| Check everything before a commit | `python scripts/check.py [--root <maps>]` | `docs/MAINTENANCE.md` |
-| Regenerate the inventory + dashboard | `python scripts/inventory.py [--root <maps>]` | `docs/MAINTENANCE.md` |
-| Know what runs in CI | `check.py` + the runner smoke test, every push | `.github/workflows/check.yml` |
-| Test the docs on a fresh LLM | invoke the `validation-llm` sub-agent | `docs/subagents/validation-llm.md` |
-| Write a workflow's companion `.md` | invoke the `workflow-companion` sub-agent | `docs/subagents/workflow-companion.md` |
-| Add a skill / agent / action / schema key | follow the pattern | `docs/EXTENDING.md` |
+| Check everything before a commit | `python scripts/check.py [--root <maps>]` | [`docs/MAINTENANCE.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/MAINTENANCE.md) |
+| Regenerate the inventory + dashboard | `python scripts/inventory.py [--root <maps>]` | [`docs/MAINTENANCE.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/MAINTENANCE.md) |
+| Know what runs in CI | `check.py` + the runner smoke test, every push | [`.github/workflows/check.yml`](https://github.com/noskule-cc/SiteMapper/blob/main/.github/workflows/check.yml) |
+| Test the docs on a fresh LLM | invoke the `validation-llm` sub-agent | [`docs/subagents/validation-llm.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/subagents/validation-llm.md) |
+| Write a workflow's companion `.md` | invoke the `workflow-companion` sub-agent | [`docs/subagents/workflow-companion.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/subagents/workflow-companion.md) |
+| Add a skill / agent / action / schema key | follow the pattern | [`docs/EXTENDING.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/EXTENDING.md) |
 
 ## Structure & rules (the five-minute orientation)
 
 - [Architecture overview](architecture-overview) — the three roles: discovery (LLM+human), execution (code), repair (LLM on demand)
 - [Framework vs. deployment](concepts-framework-vs-deployment) — public tooling, private maps; never mix
-- Permissions — what a run may do: `docs/PERMISSIONS.md` (action classes × allow/ask/deny; `trust` never grants permission)
-- Where facts live — `docs/KNOWLEDGE_PLACEMENT.md`; whether to write them down at all — `docs/INFORMATION_MINIMALISM.md`
+- Permissions — what a run may do: [`docs/PERMISSIONS.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/PERMISSIONS.md) (action classes × allow/ask/deny; `trust` never grants permission)
+- Where facts live — [`docs/KNOWLEDGE_PLACEMENT.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/KNOWLEDGE_PLACEMENT.md); whether to write them down at all — [`docs/INFORMATION_MINIMALISM.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/INFORMATION_MINIMALISM.md)
 
 *Not yet shipped, tracked in issues: scheduled recurring runs (#4/#32 — the NUC), NUC hosting of the dashboards (#32).*
