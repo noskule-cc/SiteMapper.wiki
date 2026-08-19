@@ -1,6 +1,6 @@
 # Site Maps
 
-## What It Does
+## What It Is
 
 A site map is a set of YAML files describing one web application: a `site.yaml`
 (base URL, settings, scripts) and one file per **page template** — not per
@@ -20,6 +20,9 @@ Key properties:
   mechanized.
 - **Capability-dependent elements** are mapped once and flagged, not assumed
   present — the same page template can render differently per record.
+- **A fingerprint** (URL pattern + one anchor element, referenced by name)
+  gives every arrival a cheap truth check — the input to
+  [Watch & repair](features-watch-and-repair).
 
 ## Why It Matters
 

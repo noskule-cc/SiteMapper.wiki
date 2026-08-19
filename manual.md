@@ -18,6 +18,7 @@ in `docs/skills/` and follow it directly.)
 
 | I want to… | Do this | Detail |
 |---|---|---|
+| See what workflows exist | `/list-workflows [site]`, or the [Dashboard](features-dashboard) | `docs/inventory.md` (generated) |
 | Run any workflow in an agent session | `/run <workflow>` | [Workflows](concepts-workflow) |
 | Run a deterministic test, get a result record | `/test <workflow>` | [Workflows](concepts-workflow) |
 | Run headless — no LLM at all | `python scripts/run.py <workflow> --param k=v [--record] [--root <maps>]` | [Headless runner](architecture-runner) |
@@ -33,6 +34,7 @@ in `docs/skills/` and follow it directly.)
 | Run a workflow from the page | live mode's ▶ run button (permission-gated server-side) | [Dashboard](features-dashboard) |
 | Share the framework dashboard | the **share link** button — gray means "your changes aren't shared yet"; deploy is automatic on push | [Dashboard](features-dashboard) |
 | Get machine-readable inventory/results | `GET /api/inventory`, `/api/results` on the live server | [Dashboard](features-dashboard) |
+| Deploy the shared page out of band | `/deploy-dashboard` (normal path is automatic on push) | [Dashboard](features-dashboard) |
 
 ## Keeping the repo healthy
 
@@ -42,6 +44,7 @@ in `docs/skills/` and follow it directly.)
 | Regenerate the inventory + dashboard | `python scripts/inventory.py [--root <maps>]` | `docs/MAINTENANCE.md` |
 | Know what runs in CI | `check.py` + the runner smoke test, every push | `.github/workflows/check.yml` |
 | Test the docs on a fresh LLM | invoke the `validation-llm` sub-agent | `docs/subagents/validation-llm.md` |
+| Write a workflow's companion `.md` | invoke the `workflow-companion` sub-agent | `docs/subagents/workflow-companion.md` |
 | Add a skill / agent / action / schema key | follow the pattern | `docs/EXTENDING.md` |
 
 ## Structure & rules (the five-minute orientation)

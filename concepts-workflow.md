@@ -1,6 +1,6 @@
 # Workflows
 
-## What It Does
+## What It Is
 
 A workflow is a named, repeatable step sequence against one or more mapped
 sites: navigate, click, input, read, assert, wait, key, or run a site script.
@@ -11,10 +11,21 @@ It is a **callable unit**: inputs in, steps run, a neutral `result` object out.
 - **`mode: agentic`** — at least one step needs judgement (deciding whether
   two things match, formatting free text), so an LLM must execute it.
 
+Beyond `mode`, two declared axes govern a workflow's life:
+
+- **`effect`** (`read-only | mutating | destructive`) — what it does to the
+  site, checked against policy before any run
+  ([Permissions](features-permissions)).
+- **`trust`** (`draft | verified | broken`) + `verified_at` — whether it has
+  been *proven*: broken is set automatically on failure or drift, verified
+  only by review ([Watch & repair](features-watch-and-repair)).
+
 Inputs come in two kinds: **parameters** (caller-supplied, prompted at run
 time) and **fixtures** (pinned test data, never prompted). Steps reference
 both as `$name`, plus `$captured` values from earlier steps — even across
-sites in a cross-site workflow.
+sites in a cross-site workflow. Tenant-portable workflows replace fixtures
+with **context roles** and declare a `requires:` contract
+([Personas & contexts](concepts-persona-context)).
 
 Hermetic tests add **setup** (force a known state first) and **teardown**
 (restore what the test mutated, best-effort even on failure).

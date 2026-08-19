@@ -1,6 +1,6 @@
 # Framework vs. Deployment
 
-## What It Does
+## What It Is
 
 SiteMapper is split into two kinds of repository:
 
