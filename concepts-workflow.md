@@ -45,7 +45,6 @@ with a Mermaid flowchart of the steps.
 ## Bindings
 
 - Schema: `schema/workflow.yaml`, `schema/result.yaml`
-- Executed by `/run` (`docs/skills/run-workflow.md`) and `/test`
-  (`docs/skills/test.md`)
-- Planned: headless execution of deterministic workflows —
-  [issue #18](https://github.com/noskule-cc/SiteMapper/issues/18)
+- Executed by `/run` (`docs/skills/run-workflow.md`), `/test`
+  (`docs/skills/test.md`), and — deterministic workflows — headless via
+  [Headless runs](features-headless-runs) / [the runner](architecture-runner)
