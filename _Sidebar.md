@@ -7,7 +7,7 @@
   - [Workflows](concepts-workflow)
   - [Framework vs. deployment](concepts-framework-vs-deployment)
 - Features
-  - *(pages land as features ship)*
+  - [Dashboard](features-dashboard)
 
 **Architecture**
 
