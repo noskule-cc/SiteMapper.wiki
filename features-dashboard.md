@@ -42,6 +42,15 @@ the card.
   same question the terminal would ask and consent applies to that single
   run, and `deny` cannot be overridden from the page at all.
 
+## Standing Artifact
+
+The framework repo's own page is additionally published as a **standing
+Claude Artifact** — a shareable rendered snapshot for people without a clone:
+<https://claude.ai/code/artifact/88589587-c88d-4092-b4d7-3e1ac07e47a7>.
+Republishing (same URL, so the link never rots) is a registered job — see
+`docs/JOBS.md`. Deployment dashboards are **never** published this way; they
+stay local to their private repository.
+
 ## Bindings
 
 - Generator: `scripts/inventory.py` + `scripts/overview.py` (`--root` for a
