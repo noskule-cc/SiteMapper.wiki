@@ -43,8 +43,13 @@ flowchart LR
 | Principle | One line | Reference |
 |---|---|---|
 | Information minimalism | document only what can't be derived | `docs/INFORMATION_MINIMALISM.md` |
-| Knowledge placement | every fact has exactly one home | `docs/KNOWLEDGE_PLACEMENT.md` |
-| Code over LLM | whatever can run as code, runs as code | `docs/CODE_OVER_LLM.md` |
+| Knowledge placement | every fact has exactly one home | `docs/knowledge-placement.md` |
+| Code over LLM | whatever can run as code, runs as code | `docs/code-over-llm.md` |
+
+The first is the [aiDocs](https://github.com/noskule/aiDocs) standard, adopted
+whole — the repo carries a version stamp and updates from upstream with
+`/update-aidocs`. The other two are SiteMapper's own; the standard has no
+equivalent for either.
 
 ## Current state
 

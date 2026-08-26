@@ -34,5 +34,5 @@ a targeted patch instead of a re-exploration.
 
 - Schema: `schema/page.yaml`, `schema/site.yaml` (commented templates — the
   schema documents itself)
-- Created by the `/map-site` discovery session (`docs/skills/map-site.md`)
-- Checked for drift by `/verify-map` (`docs/skills/verify-map.md`)
+- Created by the `/map-site` discovery session (`.claude/skills/map-site/SKILL.md`)
+- Checked for drift by `/verify-map` (`.claude/skills/verify-map/SKILL.md`)

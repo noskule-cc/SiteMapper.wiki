@@ -2,8 +2,10 @@
 
 The operator's index: every task the system supports, and the one place to
 start it from. One row per task — the linked page or doc carries the how.
-(Commands are the Claude Code bindings; on other hosts, read the named doc
-in `docs/skills/` and follow it directly.)
+(Commands are the Claude Code bindings; on other hosts, read the named file
+in `.claude/skills/` — it carries the complete instructions in capability
+terms — and follow it directly. Registry:
+[`docs/skills-and-agents.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/skills-and-agents.md).)
 
 ## Mapping & keeping maps true
 
@@ -40,18 +42,23 @@ in `docs/skills/` and follow it directly.)
 
 | I want to… | Do this | Detail |
 |---|---|---|
-| Check everything before a commit | `python scripts/check.py [--root <maps>]` | [`docs/MAINTENANCE.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/MAINTENANCE.md) |
-| Regenerate the inventory + dashboard | `python scripts/inventory.py [--root <maps>]` | [`docs/MAINTENANCE.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/MAINTENANCE.md) |
-| Know what runs in CI | `check.py` + the runner smoke test, every push | [`.github/workflows/check.yml`](https://github.com/noskule-cc/SiteMapper/blob/main/.github/workflows/check.yml) |
-| Test the docs on a fresh LLM | invoke the `validation-llm` sub-agent | [`docs/subagents/validation-llm.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/subagents/validation-llm.md) |
-| Write a workflow's companion `.md` | invoke the `workflow-companion` sub-agent | [`docs/subagents/workflow-companion.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/subagents/workflow-companion.md) |
-| Add a skill / agent / action / schema key | follow the pattern | [`docs/EXTENDING.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/EXTENDING.md) |
+| Check everything before a commit | `python scripts/check.py [--root <maps>]` and `python docs/tools/check-docs.py` | [`docs/tools/jobs.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/tools/jobs.md) |
+| Run only the checks my branch actually needs | `/maintain change` | [`docs/tools/jobs.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/tools/jobs.md) |
+| Run the full battery at the end of an epic | `/maintain full` | [`docs/tools/jobs.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/tools/jobs.md) (Cycle-End Binding) |
+| Regenerate the inventory + dashboard | `python scripts/inventory.py [--root <maps>]` | [`docs/tools/jobs.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/tools/jobs.md) |
+| Know what runs in CI | both check scripts + the runner smoke test, every push | [`.github/workflows/check.yml`](https://github.com/noskule-cc/SiteMapper/blob/main/.github/workflows/check.yml) |
+| Audit the docs for stale content | invoke the `validation-docs` agent, or `/validate-docs` | [`.claude/agents/validation-docs.md`](https://github.com/noskule-cc/SiteMapper/blob/main/.claude/agents/validation-docs.md) |
+| Pull the latest aiDocs standard | `/update-aidocs` | [`docs/.aidocs-version`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/.aidocs-version) records the adopted commit |
+| Test the docs on a fresh LLM | invoke the `validation-llm` sub-agent | [`.claude/agents/validation-llm.md`](https://github.com/noskule-cc/SiteMapper/blob/main/.claude/agents/validation-llm.md) |
+| Write a workflow's companion `.md` | invoke the `workflow-companion` sub-agent | [`.claude/agents/workflow-companion.md`](https://github.com/noskule-cc/SiteMapper/blob/main/.claude/agents/workflow-companion.md) |
+| Add a skill / agent / action / schema key | follow the pattern | [`docs/extending.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/extending.md) |
 
 ## Structure & rules (the five-minute orientation)
 
 - [Architecture overview](architecture-overview) — the three roles: discovery (LLM+human), execution (code), repair (LLM on demand)
 - [Framework vs. deployment](concepts-framework-vs-deployment) — public tooling, private maps; never mix
-- Permissions — what a run may do: [`docs/PERMISSIONS.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/PERMISSIONS.md) (action classes × allow/ask/deny; `trust` never grants permission)
-- Where facts live — [`docs/KNOWLEDGE_PLACEMENT.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/KNOWLEDGE_PLACEMENT.md); whether to write them down at all — [`docs/INFORMATION_MINIMALISM.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/INFORMATION_MINIMALISM.md)
+- Permissions — what a run may do: [`docs/permissions.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/permissions.md) (action classes × allow/ask/deny; `trust` never grants permission)
+- Where facts live — [`docs/knowledge-placement.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/knowledge-placement.md); whether to write them down at all — [`docs/INFORMATION_MINIMALISM.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/INFORMATION_MINIMALISM.md)
+- Triaging a bug — [`docs/feature-map.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/feature-map.md) maps a symptom to the code entry point where reading starts
 
 *Not yet shipped, tracked in issues: scheduled recurring runs (#4/#32 — the NUC), NUC hosting of the dashboards (#32).*

@@ -8,7 +8,7 @@ SiteMapper is split into two kinds of repository:
 |---|---|---|
 | Holds | schemas, scripts, skills, docs, one demo site | real site maps, workflows, projects, results, guardrails |
 | Example content | `sites/sitemapper-demo/` | fleet data, tenant names, run records |
-| Guardrails | `docs/GUARDRAILS.template.md` (the template) | `docs/guardrails.md` (the filled-in rules) |
+| Guardrails | `docs/guardrails-template.md` (how to write them) | `docs/guardrails.md` (the rules themselves) |
 | Bootstrap | — | copy the `data/` skeleton from the framework |
 
 The framework's `scripts/check.py` and `scripts/inventory.py` accept
@@ -27,5 +27,7 @@ deployment leaks by default.
 
 - Skeleton: [`data/`](https://github.com/noskule-cc/SiteMapper/tree/main/data)
   in the framework repo
-- Naming convention: UPPERCASE files are framework (portable), lowercase files
-  are project content — see `docs/INDEX.md`
+- Naming convention in `docs/`: UPPERCASE files are the fixed aiDocs standard,
+  updated from upstream and never edited here; lowercase files are this
+  project's own — see [`docs/INDEX.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/INDEX.md)
+  and [`docs/project-index.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/project-index.md)

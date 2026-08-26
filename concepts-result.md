@@ -32,6 +32,6 @@ Key fields (`schema/result.yaml`):
 
 ## Bindings
 
-- `schema/result.yaml` (the contract), `docs/INTERFACE.md` (who consumes it)
+- `schema/result.yaml` (the contract), `docs/interface.md` (who consumes it)
 - Emitting: `/test`, or `python scripts/run.py <workflow> --json --record`
-- Retention rules: `docs/MAINTENANCE.md`
+- Retention rules: `docs/tools/jobs.md`

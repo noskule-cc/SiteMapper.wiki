@@ -13,7 +13,8 @@ map a site together once; after that, navigation and testing are mechanical.
 |---|---|
 | How do I do X? | **[The Manual](manual)** — every task, one row each |
 | How SiteMapper functions (this wiki) | [Architecture](architecture-overview) · [Site maps](concepts-site-map) · [Workflows](concepts-workflow) |
-| How to operate it (skills, schemas, principles) | the repo's [`docs/`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/INDEX.md) |
+| How to operate it (skills, schemas, principles) | the repo's docs — humans start at [`docs/README.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/README.md), AI agents at [`docs/AGENTS.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/AGENTS.md) |
+| Which skill or agent does what | [`docs/skills-and-agents.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/skills-and-agents.md) |
 | What exists in a repo right now | `docs/inventory.md` / `docs/overview.html` (generated) |
 | Open decisions and planned work | [GitHub Issues](https://github.com/noskule-cc/SiteMapper/issues) |
 

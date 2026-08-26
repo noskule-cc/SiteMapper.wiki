@@ -29,7 +29,7 @@ virtualized"). One good discovery session pays for every run after it.
 
 ## Bindings
 
-- Skill: `docs/skills/map-site.md` (incl. the Persist Corrections rules);
-  sub-agent: `docs/subagents/map-site-scout.md`
-- The boundary: `docs/CODE_OVER_LLM.md`; output shape:
+- Skill: `.claude/skills/map-site/SKILL.md` (incl. the Persist Corrections rules);
+  sub-agent: `.claude/agents/map-site-scout.md`
+- The boundary: `docs/code-over-llm.md`; output shape:
   [Site maps](concepts-site-map), `schema/page.yaml`

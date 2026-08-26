@@ -49,6 +49,6 @@ CI-runnable (the smoke test runs on every push).
 - Runner: `scripts/run.py <workflow> --param k=v [--root <maps>] [--json]`
   (Playwright driving the installed Chrome; the rest of the framework needs
   only PyYAML)
-- Policy: `schema/settings.yaml` + `docs/PERMISSIONS.md`
-- Personas: `schema/persona.yaml` · Repair: `docs/skills/repair.md`
+- Policy: `schema/settings.yaml` + `docs/permissions.md`
+- Personas: `schema/persona.yaml` · Repair: `.claude/skills/repair/SKILL.md`
 - Acceptance example: `sites/sitemapper-demo/workflows/search-issues.yaml`

@@ -34,6 +34,6 @@ plausible-but-wrong locator that fails only sometimes.
 ## Bindings
 
 - Watch: built into `scripts/run.py`; fingerprints in `schema/page.yaml`
-- Repair: `docs/skills/repair.md`; sweeps: `docs/skills/verify-map.md` +
+- Repair: `.claude/skills/repair/SKILL.md`; sweeps: `.claude/skills/verify-map/SKILL.md` +
   the `verify-map` sub-agent
 - Trust lifecycle: `schema/workflow.yaml` (`trust`, `verified_at`)

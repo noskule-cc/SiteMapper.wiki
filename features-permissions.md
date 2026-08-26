@@ -36,7 +36,7 @@ blanket rule.
 
 ## Bindings
 
-- The model: `docs/PERMISSIONS.md`; schema: `schema/settings.yaml`
+- The model: `docs/permissions.md`; schema: `schema/settings.yaml`
   (`policy.permissions`; `safe_to_submit_forms` survives as a legacy alias)
 - Enforced in `scripts/run.py` (up-front gate, strictest site wins) and
   `scripts/serve.py` (server-side — the browser is untrusted UI)

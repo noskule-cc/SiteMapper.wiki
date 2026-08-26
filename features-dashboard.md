@@ -83,7 +83,7 @@ belong.
   map repository — the page is titled after the tree it renders)
 - Live server: `scripts/serve.py` — localhost only, stdlib only; API:
   `GET /api/inventory`, `GET /api/results`, `POST /api/run/<workflow>`
-- Permissions: `docs/PERMISSIONS.md` ("the button is the ask channel");
+- Permissions: `docs/permissions.md` ("the button is the ask channel");
   execution: [the headless runner](architecture-runner)
 - Agentic workflows never get a run button — they need an LLM host and keep
   their `/run` copy affordance

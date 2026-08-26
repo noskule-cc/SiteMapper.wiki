@@ -45,6 +45,6 @@ with a Mermaid flowchart of the steps.
 ## Bindings
 
 - Schema: `schema/workflow.yaml`, `schema/result.yaml`
-- Executed by `/run` (`docs/skills/run-workflow.md`), `/test`
-  (`docs/skills/test.md`), and — deterministic workflows — headless via
+- Executed by `/run` (`.claude/skills/run/SKILL.md`), `/test`
+  (`.claude/skills/test/SKILL.md`), and — deterministic workflows — headless via
   [Headless runs](features-headless-runs) / [the runner](architecture-runner)

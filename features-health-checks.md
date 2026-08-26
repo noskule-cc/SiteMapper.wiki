@@ -8,16 +8,23 @@ entry point — eight checks, non-zero exit on failure:
 `yaml` (everything parses) · `schema` (keys in files vs. the templates) ·
 `listings` (site/project listings vs. disk) · `companions` (every workflow
 has its `.md`) · `links` (markdown links and path refs resolve,
-case-sensitively) · `bindings` (every skill/sub-agent doc has a binding and
-is registered) · `inventory` / `overview` (generated views not stale).
+case-sensitively) · `bindings` (every skill and agent is registered and
+carries real instructions; every project doc is reachable from a navigation
+file) · `inventory` / `overview` (generated views not stale).
 
 Around it:
 
+- `python docs/tools/check-docs.py` is the second mechanical gate, covering the
+  aiDocs doc set: orphan pages, index consistency, template hygiene, and the
+  entry points named in `feature-map.md` still resolving in the source tree.
 - `python scripts/inventory.py` regenerates the two views (`inventory.md`,
   `overview.html`); its `--check` fails when either is stale.
-- **CI runs it all on every push** — the checks plus the headless runner
-  smoke test — so a PR that unlists a page or leaves a view stale fails
+- **CI runs it all on every push** — both check scripts plus the headless
+  runner smoke test — so a PR that unlists a page or leaves a view stale fails
   with the file named. Linux CI is also the honest judge of path casing.
+- `/maintain change` dispatches whichever of these the branch diff triggers;
+  `/maintain full` adds the judgment battery at epic close. The registry both
+  read from is `docs/tools/jobs.md` — never a hardcoded list.
 - `--root <maps>` points every tool at a map repository: same guarantees,
   zero copied code (map repos get the same guard via a workflow template).
 - The one health question that genuinely needs an LLM — *can a fresh agent
@@ -33,6 +40,7 @@ also mutation-tested: re-introduced findings are flagged by name.
 
 ## Bindings
 
-- `scripts/check.py`, `scripts/inventory.py`, `.github/workflows/check.yml`
-- Routine + how to read failures: `docs/MAINTENANCE.md`; job registry:
-  `docs/JOBS.md`; principle: `docs/CODE_OVER_LLM.md`
+- `scripts/check.py`, `docs/tools/check-docs.py`, `scripts/inventory.py`,
+  `.github/workflows/check.yml`
+- Job registry, trigger classes and how to read a failure: `docs/tools/jobs.md`
+  (dispatched by `/maintain`); principle: `docs/code-over-llm.md`
