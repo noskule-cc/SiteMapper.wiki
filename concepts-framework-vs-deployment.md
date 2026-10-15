@@ -6,14 +6,21 @@ SiteMapper is split into two kinds of repository:
 
 | | Framework (this repo, public) | Map repository (per deployment, private) |
 |---|---|---|
-| Holds | schemas, scripts, skills, docs, one demo site | real site maps, workflows, projects, results, guardrails |
-| Example content | `sites/sitemapper-demo/` | fleet data, tenant names, run records |
+| Holds | schemas, scripts, skills, docs, one demo app with two tier sites and one project | real site maps, apps, projects, guardrails |
+| Example content | `sites/sitemapper-demo/`, `apps/sitemapper-demo/`, `projects/demo-checks/` | fleet data, tenant names |
 | Guardrails | `docs/guardrails-template.md` (how to write them) | `docs/guardrails.md` (the rules themselves) |
 | Bootstrap | — | copy the `data/` skeleton from the framework |
 
-The framework's `scripts/check.py` and `scripts/inventory.py` accept
-`--root <path>` so a map repository gets the same mechanical guarantees
-without carrying its own copies.
+What a run writes belongs to neither: a recorded run goes to the **runs
+store**, what runs learn to the state store, a contracted dataset to the
+datasets store. All three sit outside git ([Results](concepts-result)).
+
+A deployment may keep every tool's data in **one tree**: the lib's own folder
+(sites, apps, config) beside a lib-neutral `projects/` tree and the stores.
+The framework's tools find that layout as well as the classic one where
+projects sit inside the map repository, and `--root`, `--projects`, `--runs`
+name the three roots explicitly, so a map repository gets the same mechanical
+guarantees without carrying its own copies of anything.
 
 ## Why It Matters
 

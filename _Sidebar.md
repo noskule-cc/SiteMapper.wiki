@@ -6,6 +6,7 @@
 - Concepts — *what is it?*
   - [Site maps](concepts-site-map)
   - [Workflows](concepts-workflow)
+  - [Apps and projects](concepts-app-project)
   - [Personas & contexts](concepts-persona-context)
   - [Results](concepts-result)
   - [Framework vs. deployment](concepts-framework-vs-deployment)

@@ -23,15 +23,21 @@ Key fields (`schema/result.yaml`):
 - One contract means one consumer story: CI, the dashboard, a future
   scheduler all read the same object.
 - The failure block turns "it broke" into a repairable fact.
-- **Records**: a run worth keeping becomes
-  `results/<workflow>.<YYYY-MM-DD>.md` beside its workflow. Only records
-  **committed to the repo** are linked from generated views — a link must
-  resolve in every clone, not just where the run happened. What is worth
-  committing: evidence (a reviewed `verified` run, a reproduced bug), never
-  routine green runs.
+- **Records**: a recorded run is one folder in the **runs store**, outside the
+  tree and outside every repository: the record (who, what, which tier, which
+  machine, when, how long to keep), the full result, the snapshot captures as
+  the pre-state of a mutating workflow, the evidence. Nothing a run wrote is
+  ever committed; the generated views link no run. A folder lives one day unless
+  its project says longer, and a page that cites the run (by its id) is what
+  keeps it. The machine's name in every run id keeps two users' runs apart, so
+  a sync copies folders and never merges them.
 
 ## Bindings
 
-- `schema/result.yaml` (the contract), `docs/interface.md` (who consumes it)
-- Emitting: `/test`, or `python scripts/run.py <workflow> --json --record`
-- Retention rules: `docs/tools/jobs.md`
+- `schema/result.yaml` (the contract), `schema/run.yaml` (the record),
+  `docs/interface.md` (who consumes it)
+- Emitting: `/test`, or `python scripts/run.py <workflow> --json --record`; a
+  `rollback: snapshot` workflow is recorded always
+- Where the store is (beside the lib's tree in a shared data tree, or inside
+  it): `scripts/tree.py`, `--runs`
+- Retention rules: `docs/tools/jobs.md` → Runs retention

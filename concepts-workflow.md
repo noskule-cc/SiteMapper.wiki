@@ -30,6 +30,20 @@ with **context roles** and declare a `requires:` contract
 Hermetic tests add **setup** (force a known state first) and **teardown**
 (restore what the test mutated, best-effort even on failure).
 
+A workflow that writes also declares **`rollback`**: `snapshot` means a
+**snapshot** phase, run after setup and before the first write, captures the
+state about to change, and the run is always recorded so that copy outlives the
+session and the machine ([Results](concepts-result)); `none` means nothing to
+restore, with a reason (the teardown deletes what the run created; the write is
+the point).
+
+Where a workflow lives says what it is. Under a site it is a building block of
+that one site. In a project it is a question with its own reason to run, and
+there it may declare **`tiers`**: on which tiers of an app it must exist and
+pass, may run, and is deliberately absent. One file for every tier, the tier
+picked by the `environment` parameter, fixtures keyed by tier
+([Apps and projects](concepts-app-project)).
+
 Every workflow YAML has a sibling `.md` companion — a human-readable summary
 with a Mermaid flowchart of the steps.
 
@@ -44,7 +58,9 @@ with a Mermaid flowchart of the steps.
 
 ## Bindings
 
-- Schema: `schema/workflow.yaml`, `schema/result.yaml`
+- Schema: `schema/workflow.yaml`, `schema/result.yaml`; placement rules:
+  `schema/site.yaml`, `schema/project.yaml`, enforced by the `placement`,
+  `tiers` and `rollback` checks in `scripts/check.py`
 - Executed by `/run` (`.claude/skills/run/SKILL.md`), `/test`
   (`.claude/skills/test/SKILL.md`), and — deterministic workflows — headless via
   [Headless runs](features-headless-runs) / [the runner](architecture-runner)

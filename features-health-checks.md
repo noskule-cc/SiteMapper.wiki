@@ -3,14 +3,21 @@
 ## What It Does
 
 Repo health is code, not vigilance. `python scripts/check.py` is the single
-entry point — eight checks, non-zero exit on failure:
+entry point — fifteen checks, non-zero exit on failure:
 
 `yaml` (everything parses) · `schema` (keys in files vs. the templates) ·
-`listings` (site/project listings vs. disk) · `companions` (every workflow
-has its `.md`) · `links` (markdown links and path refs resolve,
-case-sensitively) · `bindings` (every skill and agent is registered and
-carries real instructions; every project doc is reachable from a navigation
-file) · `inventory` / `overview` (generated views not stale).
+`listings` (site/project/app listings vs. disk; a project has a kind) ·
+`companions` (every workflow has its `.md`) · `apps` (a tier is a real site
+whose environment agrees with it) · `placement` (a site workflow carries
+nothing that makes it a project workflow) · `tiers` (a tiered workflow's tiers
+are the app's, complete, and match its environment parameter) · `scripts`
+(every script has one home that covers every caller) · `parity` (the tiers'
+page maps match, or the difference is declared with a reason) · `rollback`
+(a workflow that writes says how its change could be undone) · `produced`
+(nothing a run wrote is in the tree) · `links` (markdown links and path refs
+resolve, case-sensitively) · `bindings` (every skill and agent is registered
+and carries real instructions; every project doc is reachable from a
+navigation file) · `inventory` / `overview` (generated views not stale).
 
 Around it:
 
@@ -25,8 +32,9 @@ Around it:
 - `/maintain change` dispatches whichever of these the branch diff triggers;
   `/maintain full` adds the judgment battery at epic close. The registry both
   read from is `docs/tools/jobs.md` — never a hardcoded list.
-- `--root <maps>` points every tool at a map repository: same guarantees,
-  zero copied code (map repos get the same guard via a workflow template).
+- `--root <maps>` points every tool at a map repository, `--projects` at a
+  projects tree that sits beside it: same guarantees, zero copied code (map
+  repos get the same guard via a workflow template).
 - The one health question that genuinely needs an LLM — *can a fresh agent
   navigate the docs?* — is the `validation-llm` sub-agent, run after
   restructurings.

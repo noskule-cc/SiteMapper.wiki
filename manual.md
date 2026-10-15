@@ -23,7 +23,11 @@ terms — and follow it directly. Registry:
 | See what workflows exist | `/list-workflows [site]`, or the [Dashboard](features-dashboard) | [`docs/inventory.md`](https://github.com/noskule-cc/SiteMapper/blob/main/docs/inventory.md) (generated) |
 | Run any workflow in an agent session | `/run <workflow>` | [Workflows](concepts-workflow) |
 | Run a deterministic test, get a result record | `/test <workflow>` | [Workflows](concepts-workflow) |
-| Run headless — no LLM at all | `python scripts/run.py <workflow> --param k=v [--record] [--root <maps>]` | [Headless runner](architecture-runner) |
+| Run headless — no LLM at all | `python scripts/run.py <workflow> --param k=v [--record] [--root <maps>] [--projects <dir>]` | [Headless runner](architecture-runner) |
+| Run a tiered workflow on one tier | add `--param environment=<tier>`; the app maps the tier to its site | [Apps and projects](concepts-app-project) |
+| Declare that a test must pass on every tier, or why it is absent on one | `tiers:` on the project workflow (`required` / `allowed` / `absent: {tier: reason}`) | [Apps and projects](concepts-app-project) |
+| Bind the tiers of one application together | `apps/<app>/app.yaml` (tier map, page-map parity with declared gaps, tier scripts) | [Apps and projects](concepts-app-project) |
+| Keep the pre-state of a mutating run | `rollback: snapshot` plus a `snapshot:` phase; the run folder holds it | [Results](concepts-result) |
 | Run as a specific login / tenant | add `--persona <name>` / `--context <name>` | [`schema/persona.yaml`](https://github.com/noskule-cc/SiteMapper/blob/main/schema/persona.yaml), [`schema/context.yaml`](https://github.com/noskule-cc/SiteMapper/blob/main/schema/context.yaml) |
 | Pre-authorize an ask-class run | `--yes-write` / `--yes-destructive` / `--yes-auth` | [Runner § permissions](architecture-runner) |
 
@@ -35,7 +39,7 @@ terms — and follow it directly. Registry:
 | Know which copy I'm looking at | read the badge next to the title (local / live / shareable) | [Dashboard](features-dashboard) |
 | Run a workflow from the page | live mode's ▶ run button (permission-gated server-side) | [Dashboard](features-dashboard) |
 | Share the framework dashboard | the **share link** button — gray means "your changes aren't shared yet"; deploy is automatic on push | [Dashboard](features-dashboard) |
-| Get machine-readable inventory/results | `GET /api/inventory`, `/api/results` on the live server | [Dashboard](features-dashboard) |
+| Get the machine-readable inventory | `GET /api/inventory` on the live server (sites, apps, projects, workflows) | [Dashboard](features-dashboard) |
 | Deploy the shared page out of band | `/deploy-dashboard` (normal path is automatic on push) | [Dashboard](features-dashboard) |
 
 ## Keeping the repo healthy
