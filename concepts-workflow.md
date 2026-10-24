@@ -44,6 +44,18 @@ pass, may run, and is deliberately absent. One file for every tier, the tier
 picked by the `environment` parameter, fixtures keyed by tier
 ([Apps and projects](concepts-app-project)).
 
+**Script output shape.** A `script` step may carry `shape`, the JSON shape
+its output must keep: a type name (`string`, `number`, `bool`, `null` —
+`null` meaning *any value*), a mapping of key to shape (`{}` is any
+object), or a one-item list. Extra keys and an empty list match; a missing
+key, a changed type, a null where an object or list belongs, or output that
+is not JSON is **drift**: the run stops at that step with
+`scripts.<step>: mismatch` and trust `broken`, and `/repair` points at the
+script or its API, never at a locator. Write it with
+`python scripts/run.py <workflow> --learn-shape` on a passing run — all or
+nothing, comments kept. The *code over LLM* ratchet ends here: explore by
+hand, promote to a script, pin the script's output.
+
 Every workflow YAML has a sibling `.md` companion — a human-readable summary
 with a Mermaid flowchart of the steps.
 

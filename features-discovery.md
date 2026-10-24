@@ -10,6 +10,20 @@ page gotcha phrased as the rule, a volunteered direct URL becomes the
 page's `url_pattern`, a "skip those" becomes a site note. A correction that
 has to be repeated next session was lost.
 
+**Endpoints.** When the host can read network requests, `/map-site` also
+lists the API calls a page made, drops assets, analytics and beacons, and
+proposes the rest as the page's `endpoints`: method, a URL with a
+`{placeholder}` for every record id and query value, the elements whose
+values appear in the request, and the response's top-level keys. You
+confirm, rename or reject each one and **declare its effect** — never
+inferred from the method. A rejected endpoint becomes a gotcha so the next
+session does not propose it again; each confirmed read endpoint is
+suggested as an `action: script` step. A host without the capability skips
+this with a note. On the demo issues list (2026-10-24, headless Chrome) the
+page loaded 7 JSON fetches next to 275 scripts, 43 stylesheets and 6
+beacons; the list's own data comes from `/issues?q=&page=`, the HTML
+page's path answering JSON to a fetch.
+
 For the mechanical first pass there is the **`map-site-scout`** sub-agent:
 read-only reconnaissance of one page that returns a *draft* page map plus
 its open questions — the agenda for the human half. It never writes to

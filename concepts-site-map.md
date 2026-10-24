@@ -23,6 +23,13 @@ Key properties:
 - **A fingerprint** (URL pattern + one anchor element, referenced by name)
   gives every arrival a cheap truth check — the input to
   [Watch & repair](features-watch-and-repair).
+- **Endpoints** are the API requests behind a page, stored as *shapes*,
+  never as captured requests: no header, cookie, token or literal query
+  value, and no free text — the entry's snake_case `name` and the page's
+  `purpose` carry the meaning. `python scripts/check.py` fails a page that
+  holds a credential-shaped value and never prints it. An endpoint is where
+  a site script starts: the script takes the shape from the map and its
+  credentials from a persona's `env:` or `keyring:` reference.
 
 ## Why It Matters
 

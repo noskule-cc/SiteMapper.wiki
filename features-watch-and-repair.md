@@ -7,10 +7,15 @@ consent-gated loop:
 
 1. **Watch.** Every arrival at a fingerprinted page — deep link or click
    chain — verifies the fingerprint (URL pattern + one anchor element) in
-   passing. A mismatch or a failed step downgrades the workflow's `trust:`
-   to `broken` **in its YAML**, naming the drifted pages, and produces the
-   structured failure report ([Results](concepts-result)).
-2. **Repair.** `/repair <workflow>` consumes the report: look at the
+   passing. A script step's stored `shape` does the same for an API's
+   output. A mismatch, or a failure of class `drift` or `assert`,
+   downgrades the workflow's `trust:` to `broken` **in its YAML**, naming
+   the drifted pages, and produces the structured failure report
+   ([Results](concepts-result)). Failures the map did not cause (`auth`,
+   `input`, `refused`, `error`) leave trust alone.
+2. **Repair.** `/repair <workflow>` branches on the failure `class`: it
+   patches the map only for `drift`, and for every other class follows
+   `next` once and reports. For page drift it consumes the report: look at the
    screenshot and the live page first, re-find the element by alternative
    strategies, **patch the map only** (never a workflow step, never a
    weakened assert), check the page's neighbours while there, re-run,
